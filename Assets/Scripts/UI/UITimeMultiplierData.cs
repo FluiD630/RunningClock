@@ -10,5 +10,6 @@ public class UITimeMultiplairData : ScriptableObject
     public float TMforMoving;
     public float TMforJumping;
     public float TMforPushing;
+    public float TMforLeverpulling;
 
 }

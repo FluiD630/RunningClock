@@ -13,6 +13,7 @@ public class Player : MonoBehaviour
         Moving,
         Jumping,
         Pushing,
+        leverHandling,
         GameOver
     }
 

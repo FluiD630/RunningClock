@@ -23,6 +23,12 @@ public class UIManager : MonoBehaviour
             case Player.PlayerState.Jumping:
                 timer -= Time.deltaTime*timeMultiplairData.TMforJumping;
                 break;
+            case Player.PlayerState.Pushing:
+                timer -= Time.deltaTime*timeMultiplairData.TMforPushing;
+                break;
+            case Player.PlayerState.leverHandling:
+                timer -= Time.deltaTime*timeMultiplairData.TMforLeverpulling;
+                break;
         }
        
         TimerText.text = timer.ToString("F2");

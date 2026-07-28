@@ -9,10 +9,12 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField]float jumpForce = 10f;
     [SerializeField]float IsGroundLine = 1f;
     [SerializeField]private LayerMask groundLayer;
+    [SerializeField]private LayerMask crateLayer;
     [SerializeField]UIManager uiManager;
      
     bool isGrounded = false;
     bool isMoving = false;
+   
     private void Start()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -23,11 +25,26 @@ public class PlayerMovement : MonoBehaviour
     {
         CanJumpAgain();
 
-        Movement();
+        if (player.currentState != Player.PlayerState.leverHandling)
+        {
+            Movement();
+        }
 
         Jump();
         
 
+    }
+
+
+    private void OnCollisionStay2D(Collision2D collision)
+    {
+        if (collision.gameObject.CompareTag("Crate"))
+        {
+            if (isMoving)
+            {
+                player.Setstate(Player.PlayerState.Pushing);
+            }
+        }
     }
 
     private void CanJumpAgain()
