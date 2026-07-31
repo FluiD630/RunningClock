@@ -16,3 +16,4 @@ MonoBehaviour:
   TMforMoving: 1
   TMforJumping: 20
   TMforPushing: 0
+  TMforLeverpulling: 10

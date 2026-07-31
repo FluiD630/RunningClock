@@ -1,9 +1,11 @@
 using UnityEngine;
 using TMPro;
+using UnityEngine.UI;
 
 public class UIManager : MonoBehaviour
 {
     [SerializeField] Player player;
+    [SerializeField] Image image;  
     [SerializeField] UITimeMultiplairData timeMultiplairData;
     [SerializeField] TextMeshProUGUI TimerText;
     [SerializeField] float timer = 60;
@@ -16,9 +18,11 @@ public class UIManager : MonoBehaviour
         {
             case Player.PlayerState.Idle:
                 timer -= Time.deltaTime*timeMultiplairData.TMforIdel;
+                image.color = Color.blue;
                 break;
             case Player.PlayerState.Moving:
                 timer -= Time.deltaTime*timeMultiplairData.TMforMoving;
+                image.color = Color.red;
                 break;
             case Player.PlayerState.Jumping:
                 timer -= Time.deltaTime*timeMultiplairData.TMforJumping;
@@ -40,6 +44,11 @@ public class UIManager : MonoBehaviour
 
         timer -= timerText;
     }
+    public float GetTimer()
+    {
+        return timer;
+    }
+
 
 
 
